@@ -1,0 +1,31 @@
+/* Warna utama aplikasi */
+:root{--brand:#12355b;--brand2:#1f8a70;--amber:#f2b134}
+
+body{background:var(--bs-tertiary-bg)}
+
+/* Navbar */
+.navbar{background:var(--brand)}
+.navbar .nav-link{color:#cfe0f3}
+.navbar .nav-link.active,
+.navbar .nav-link:hover{color:#fff;border-bottom:2px solid var(--amber)}
+
+/* Banner sambutan di dashboard */
+.hero{background:linear-gradient(120deg,var(--brand),#1c5a7d);color:#fff;border-radius:1rem}
+
+/* Kartu statistik */
+.stat{border-left:5px solid var(--brand2)}
+.stat.warn{border-left-color:var(--amber)}
+
+/* Tombol utama */
+.btn-brand{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.btn-brand:hover{background:#176b57;color:#fff}
+
+/* Sistem halaman: hanya halaman .active yang tampil */
+.page{display:none}
+.page.active{display:block}
+
+/* Saat dicetak, sembunyikan navbar, tombol, dan footer */
+@media print{
+  .navbar,.no-print,footer{display:none!important}
+  body{background:#fff}
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIPAJAK UMKM - Sistem Informasi Pajak Online</title>
+
+<!-- Bootstrap 5 dan ikon dari CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand fw-bold" href="#"><i class="bi bi-bank2 me-2"></i>SIPAJAK UMKM</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="menu">
+   <ul class="navbar-nav ms-auto" id="nav">
+    <li><a class="nav-link active" data-p="dash" href="#">Dashboard</a></li>
+    <li><a class="nav-link" data-p="profil" href="#">Profil Usaha</a></li>
+    <li><a class="nav-link" data-p="trx" href="#">Transaksi</a></li>
+    <li><a class="nav-link" data-p="pajak" href="#">Hitung Pajak</a></li>
+    <li><a class="nav-link" data-p="edu" href="#">Edukasi</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="container py-4">
+
+<!-- ===== HALAMAN: DASHBOARD ===== -->
+<section id="dash" class="page active">
+ <div class="hero p-4 p-md-5 mb-4">
+  <h1 class="h2 fw-bold">Halo, <span id="dNama">Pelaku UMKM</span></h1>
+  <p class="mb-0">Catat omzet, hitung PPh Final, dan pantau kewajiban pajak usaha Anda dalam satu tempat.</p>
+ </div>
+ <div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card stat p-3"><small class="text-body-secondary">Omzet tahun ini</small><div class="h5 mb-0" id="sOmzet">Rp0</div></div></div>
+  <div class="col-md-3"><div class="card stat p-3"><small class="text-body-secondary">Pengeluaran tahun ini</small><div class="h5 mb-0" id="sBiaya">Rp0</div></div></div>
+  <div class="col-md-3"><div class="card stat warn p-3"><small class="text-body-secondary">Pajak terutang tahun ini</small><div class="h5 mb-0" id="sPajak">Rp0</div></div></div>
+  <div class="col-md-3"><div class="card stat p-3"><small class="text-body-secondary">Laba kotor</small><div class="h5 mb-0" id="sLaba">Rp0</div></div></div>
+ </div>
+ <div class="card p-3">
+  <div class="d-flex justify-content-between"><strong>Omzet terhadap batas bebas pajak</strong><span id="batasTxt" class="text-body-secondary"></span></div>
+  <div class="progress mt-2" style="height:22px"><div id="bar" class="progress-bar bg-success" style="width:0%">0%</div></div>
+  <small class="text-body-secondary mt-2" id="batasInfo"></small>
+ </div>
+</section>
+
+<!-- ===== HALAMAN: PROFIL USAHA ===== -->
+<section id="profil" class="page">
+ <h2 class="h4 mb-3">Profil Usaha</h2>
+ <div class="card p-4"><div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Nama pemilik</label><input id="fNama" class="form-control"></div>
+  <div class="col-md-6"><label class="form-label">Nama usaha</label><input id="fUsaha" class="form-control"></div>
+  <div class="col-md-6"><label class="form-label">NPWP</label><input id="fNpwp" class="form-control" placeholder="16 digit NIK / NPWP"></div>
+  <div class="col-md-6"><label class="form-label">Bentuk usaha</label>
+   <select id="fBentuk" class="form-select"><option>Orang Pribadi</option><option>CV / Firma / Koperasi</option><option>PT</option></select></div>
+  <div class="col-12"><label class="form-label">Alamat usaha</label><textarea id="fAlamat" class="form-control" rows="2"></textarea></div>
+  <div class="col-md-6"><label class="form-label">Tarif PPh Final (%)</label><input id="fTarif" type="number" step="0.1" class="form-control"></div>
+  <div class="col-md-6"><label class="form-label">Batas omzet bebas pajak per tahun (Rp)</label><input id="fBatas" type="number" class="form-control"></div>
+  <div class="col-12"><button class="btn btn-brand" id="saveProfil"><i class="bi bi-save me-1"></i>Simpan profil</button>
+  <small class="text-body-secondary ms-2">Tarif dan batas dapat diubah bila aturan berubah.</small></div>
+ </div></div>
+</section>
+
+<!-- ===== HALAMAN: TRANSAKSI ===== -->
+<section id="trx" class="page">
+ <h2 class="h4 mb-3">Catat Transaksi</h2>
+ <div class="card p-3 mb-3"><div class="row g-2 align-items-end">
+  <div class="col-md-2"><label class="form-label">Tanggal</label><input type="date" id="tTgl" class="form-control"></div>
+  <div class="col-md-3"><label class="form-label">Keterangan</label><input id="tKet" class="form-control" placeholder="Penjualan kue"></div>
+  <div class="col-md-2"><label class="form-label">Jenis</label><select id="tJenis" class="form-select"><option value="in">Pendapatan</option><option value="out">Pengeluaran</option></select></div>
+  <div class="col-md-3"><label class="form-label">Jumlah (Rp)</label><input type="number" id="tJml" class="form-control" min="0"></div>
+  <div class="col-md-2"><button class="btn btn-brand w-100" id="addTrx"><i class="bi bi-plus-lg"></i> Tambah</button></div>
+ </div></div>
+ <div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th class="text-end">Jumlah</th><th></th></tr></thead>
+  <tbody id="trxBody"></tbody></table></div></div>
+</section>
+
+<!-- ===== HALAMAN: HITUNG PAJAK ===== -->
+<section id="pajak" class="page">
+ <h2 class="h4 mb-3">Hitung Pajak Bulanan</h2>
+ <div class="card p-3 mb-3 no-print"><div class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label">Bulan</label><select id="pBulan" class="form-select"></select></div>
+  <div class="col-md-3"><label class="form-label">Tahun</label><input id="pTahun" type="number" class="form-control"></div>
+  <div class="col-md-3"><button class="btn btn-brand" id="hitung"><i class="bi bi-calculator me-1"></i>Hitung</button>
+   <button class="btn btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak</button></div>
+ </div></div>
+ <div id="hasil"></div>
+</section>
+
+<!-- ===== HALAMAN: EDUKASI ===== -->
+<section id="edu" class="page">
+ <h2 class="h4 mb-3">Edukasi Pajak UMKM</h2>
+ <div class="accordion" id="acc">
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#e1">Apa itu PPh Final UMKM?</button></h3>
+   <div id="e1" class="accordion-collapse collapse show" data-bs-parent="#acc"><div class="accordion-body">Pajak penghasilan yang dikenakan sebesar 0,5% dari omzet bruto (peredaran bruto) usaha setiap bulan, tanpa perlu menghitung laba rugi.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#e2">Siapa yang bisa memakainya?</button></h3>
+   <div id="e2" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">Wajib Pajak orang pribadi, CV, firma, koperasi, dan PT dengan omzet bruto tidak lebih dari Rp4,8 miliar per tahun. Ada batas jangka waktu pemakaian tarif ini sesuai bentuk usaha.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#e3">Berapa omzet yang bebas pajak?</button></h3>
+   <div id="e3" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">Wajib Pajak orang pribadi mendapat bagian omzet hingga Rp500 juta per tahun yang tidak dikenai PPh Final. Pajak baru dihitung dari omzet kumulatif di atas batas itu.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#e4">Kapan bayar dan lapor?</button></h3>
+   <div id="e4" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">Setor paling lambat tanggal 15 bulan berikutnya, lalu lapor SPT Masa paling lambat tanggal 20 bulan berikutnya, melalui DJP Online / Coretax.</div></div></div>
+ </div>
+ <div class="alert alert-warning mt-3">Aplikasi ini untuk pembelajaran dan estimasi. Selalu cek aturan terbaru di <a href="https://www.pajak.go.id" target="_blank" rel="noopener">pajak.go.id</a> sebelum membayar.</div>
+</section>
+
+</main>
+
+<footer class="text-center text-body-secondary small py-4">SIPAJAK UMKM &copy; <span id="yr"></span> - Proyek PBL</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
